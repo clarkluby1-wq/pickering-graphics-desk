@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Next Game Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
+<style>
+  /* Instagram 4:5 (1080x1350) version of next-game-splash.html. Same data: graphics-out/next-game-data.js.
+     Home game: that game only, with ticket prices. Away game: that game plus a "Next home game" strip. */
+  :root { --navy:#0c1d38; --navy2:#173a6b; --maroon:#7a2540; --gold:#c2901a; --silver:#c9ced6; --ink:#e6ebf2; }
+  html, body { margin:0; background:#000; }
+  .card { position:relative; width:1080px; height:1350px; overflow:hidden; color:#fff; font-family:'Saira Condensed', sans-serif;
+    background:radial-gradient(110% 90% at 35% 35%, var(--navy2) 0%, var(--navy) 55%, #050c18 100%); }
+  .card::before { content:""; position:absolute; inset:0; opacity:.07; background:repeating-linear-gradient(-62deg, #fff 0 2px, transparent 2px 40px); }
+  .stripes { position:absolute; left:-125px; top:-40px; height:1430px; display:flex; gap:20px; transform:skewX(-14deg); }
+  .stripes span { display:block; width:30px; height:100%; }
+  .stripes .g { background:var(--gold); } .stripes .m { background:var(--maroon); width:46px; } .stripes .s { background:var(--silver); width:16px; }
+  .panther { position:absolute; right:0; top:120px; height:760px; width:600px; opacity:.5;
+    background:url("website/current-header.png") right center / auto 760px no-repeat;
+    /* fade the left, top and bottom edges so the photo has no visible box */
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 45%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg, transparent 0%, #000 45%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-composite:intersect; }
+  /* league wordmark, top right, level with the kicker (white version of Clark's OJHL-Logo-Primary EPS) */
+  .ojhl { position:absolute; right:70px; top:112px; width:230px; }
+  .inner { position:absolute; left:150px; right:70px; top:100px; display:flex; flex-direction:column; gap:20px; }
+  .kicker { font-weight:700; font-size:50px; letter-spacing:.24em; color:var(--gold); text-transform:uppercase; margin:0; }
+  .matchup { display:flex; align-items:center; gap:40px; margin:10px 0 6px; }
+  .matchup > img { width:240px; height:240px; object-fit:contain; filter:drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+  .matchup .vs { font-weight:900; font-style:italic; font-size:96px; color:var(--silver); }
+  /* league logos come with or without a white box, so every opponent sits on the same white disc */
+  .badge { width:240px; height:240px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.5), inset 0 0 0 7px var(--navy); flex:none; overflow:hidden; }
+  .badge img { width:64%; height:64%; object-fit:contain; }
+  .badge.round img { width:90%; height:90%; }
+  .teams { font-weight:700; font-size:48px; line-height:1.1; margin:0; color:var(--ink); }
+  .teams b { color:#fff; }
+  .when { font-weight:900; font-style:italic; font-size:140px; line-height:.88; text-transform:uppercase; margin:8px 0 0; text-shadow:0 8px 30px rgba(0,0,0,.45); }
+  .when span { display:block; }
+  .where { font-weight:600; font-size:48px; line-height:1.1; margin:4px 0 0; color:var(--ink); }
+  .where .t { color:var(--gold); font-weight:800; }
+  .rule { width:400px; height:8px; background:linear-gradient(90deg, var(--gold) 0 60%, var(--maroon) 60%); transform:skewX(-18deg); margin:6px 0 0 6px; }
+  .note { font-weight:600; font-size:40px; line-height:1.2; margin:4px 0 0; color:var(--silver); }
+  /* away game: next home game strip */
+  .homestrip { position:absolute; left:0; right:0; bottom:0; height:250px; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:0 70px 0 150px;
+    background:linear-gradient(90deg, rgba(122,37,64,.96), rgba(12,29,56,.94)); border-top:7px solid var(--gold); }
+  .homestrip .lbl { font-weight:800; font-size:40px; letter-spacing:.2em; color:var(--gold); text-transform:uppercase; }
+  .homestrip .row { display:flex; align-items:center; gap:30px; }
+  .homestrip .badge { width:130px; height:130px; box-shadow:inset 0 0 0 5px var(--navy); }
+  .homestrip .txt { font-weight:700; font-size:52px; line-height:1.05; }
+  .homestrip .txt small { display:block; font-weight:600; font-size:34px; color:var(--ink); }
+  /* home game: time and rink on their own lines, ticket prices in the bottom strip */
+  .where .v { display:block; white-space:nowrap; font-size:44px; }
+  .homestrip .prices { font-weight:700; font-size:42px; line-height:1.15; white-space:nowrap; }
+  .homestrip .prices small { display:block; font-weight:600; font-size:32px; color:var(--ink); }
+  .homestrip .prices b { color:var(--gold); }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="stripes"><span class="g"></span><span class="m"></span><span class="s"></span></div>
+    <div class="panther"></div>
+    <img class="ojhl" src="graphics-archive/ojhl-logo-white.png" alt="OJHL">
+    <div class="inner" id="inner"></div>
+  </div>
+  <script src="graphics-out/next-game-data.js"></script>
+  <script>
+    const D = window.NG_DATA, PIC_LOGO = 'graphics-archive/pickering-panthers-logo-3000.png';
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+    const dayParts = d => { const x = new Date(d + 'T12:00:00'); return [x.toLocaleDateString('en-CA', { weekday: 'long' }) + ',', x.toLocaleDateString('en-CA', { month: 'long', day: 'numeric' })]; };
+    const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(/\./g, '');
+    const time = g => { if (g.timeTbd) return 'Time TBA'; let [h, m] = g.time.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${String(m).padStart(2, '0')} ${ap}`; };
+    // round logos (no corners to keep inside the disc) can fill the white disc; add team codes here as needed
+    const ROUND = ['TOW'];
+    const logo = t => t.id === '25' ? `<img src="${PIC_LOGO}" alt="">` : `<span class="badge${ROUND.includes(t.code) ? ' round' : ''}"><img src="${esc(t.logo)}" alt=""></span>`;
+    const g = D.next, inner = document.getElementById('inner'), card = document.getElementById('card');
+    const opp = g.home ? g.away : g.homeTeam, [wd, md] = dayParts(g.date);
+    inner.innerHTML = `
+      <p class="kicker">${g.home ? 'Next home game' : 'Next game'}</p>
+      <div class="matchup">${logo(g.away)}<span class="vs">${g.home ? 'VS' : '@'}</span>${logo(g.homeTeam)}</div>
+      <p class="teams">${g.home ? `<b>${esc(opp.name)}</b> at Pickering Panthers` : `Pickering Panthers at <b>${esc(opp.name)}</b>`}</p>
+      <h1 class="when"><span>${esc(wd)}</span><span>${esc(md)}</span></h1>
+      <p class="where">${g.home ? `<span class="t">${esc(time(g))}</span><span class="v">${esc(g.venue)}</span>` : `<span class="t">${esc(time(g))}</span> &middot; ${esc(g.venue)}`}</p>
+      <div class="rule"></div>
+      ${g.home ? '' : '<p class="note">Watch live on FloHockey</p>'}`;
+    if (g.home) card.insertAdjacentHTML('beforeend', `
+      <div class="homestrip"><span class="lbl">Tickets at the rink</span>
+        <div class="prices">Adults <b>$20</b> &middot; Students &amp; Seniors <b>$15</b> &middot; Kids 6 &amp; under <b>free</b><small>Box office opens 1 hour before game time</small></div></div>`);
+    if (!g.home && D.nextHome) {
+      const h = D.nextHome;
+      card.insertAdjacentHTML('beforeend', `
+        <div class="homestrip"><span class="lbl">Next home game</span>
+          <div class="row">${logo(h.away)}<div class="txt">${esc(day(h.date))} &middot; ${esc(time(h))} vs ${esc(h.away.name)}<small>${esc(h.venue)}</small></div></div></div>`);
+    }
+  </script>
+</body>
+</html>

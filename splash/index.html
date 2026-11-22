@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panthers Next Game</title>
+<style>
+  :root { --navy:#0c1d38; --gold:#c2901a; --ink:#e6ebf2; }
+  body { margin:0; background:var(--navy); color:var(--ink); font:16px/1.45 system-ui, sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:24px; margin:0 0 4px; color:#fff; }
+  p { margin:6px 0 14px; }
+  #info { color:var(--gold); font-weight:600; }
+  img { width:100%; height:auto; display:block; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+  .ig { max-width:420px; }
+  a { color:var(--gold); }
+  h2 { font-size:18px; margin:28px 0 8px; color:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pickering Panthers: next game</h1>
+  <p>These pictures update themselves after each game. The club website's splash screen shows the first one.</p>
+  <p id="info">Loading…</p>
+  <h2>Website splash</h2>
+  <img src="splash.jpg" alt="Website splash: the Panthers' next game">
+  <p><a href="splash.jpg" download>Download the splash</a></p>
+  <h2>Instagram post (4:5)</h2>
+  <img class="ig" src="instagram.jpg" alt="Instagram post: the Panthers' next game">
+  <p><a href="instagram.jpg" download>Download the Instagram post</a></p>
+</main>
+<script>
+  fetch('next.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+    const when = new Date(d.updated).toLocaleString('en-CA', { timeZone: 'America/Toronto', dateStyle: 'medium', timeStyle: 'short' });
+    document.getElementById('info').textContent = 'Showing: ' + d.showing + ' · made ' + when;
+  }).catch(() => { document.getElementById('info').textContent = ''; });
+</script>
+</body>
+</html>

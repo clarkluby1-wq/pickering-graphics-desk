@@ -1,0 +1,44 @@
+# Keeps the club website's splash screen on the Panthers' next game.
+# Every 30 minutes: splash/build.js checks the league schedule and, only if the next game changed,
+# makes new pictures and saves them here. The website shows splash/splash.jpg from this site.
+name: Update website splash
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['splash/src/**', 'splash/build.js', '.github/workflows/splash.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: splash
+  cancel-in-progress: false
+jobs:
+  splash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Make the splash if the next game changed
+        run: |
+          command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          node splash/build.js
+      - name: Save the new pictures
+        run: |
+          if [ -n "$(git status --porcelain splash)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add splash
+            git commit -m "Splash: $(cat splash/last-change.txt)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            # make sure GitHub Pages republishes (pushes from this job don't always start it)
+            curl -s -o /dev/null -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
+          else
+            echo "Nothing new."
+          fi
