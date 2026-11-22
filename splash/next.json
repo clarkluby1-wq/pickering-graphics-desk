@@ -1,0 +1,29 @@
+{
+ "updated": "2026-11-22T14:01:04.264Z",
+ "today": "2026-11-22",
+ "showing": "vs North York Rangers, 2026-11-27 19:30",
+ "click": "https://pickeringpanthers.ojhl.ca/buy-tickets",
+ "next": {
+  "id": "16723",
+  "date": "2026-11-27",
+  "time": "19:30:00",
+  "timeTbd": false,
+  "iso": "2026-11-27T19:30:00-05:00",
+  "home": true,
+  "venue": "Chestnut Hill Developments Recreation Complex",
+  "away": {
+   "id": "23",
+   "name": "North York Rangers",
+   "code": "NYR",
+   "logo": "https://assets.leaguestat.com/ojhl/logos/23.jpg"
+  },
+  "homeTeam": {
+   "id": "25",
+   "name": "Pickering Panthers",
+   "code": "PIC",
+   "logo": "https://assets.leaguestat.com/ojhl/logos/25.png"
+  }
+ },
+ "nextHome": null,
+ "key": "{\"next\":{\"id\":\"16723\",\"date\":\"2026-11-27\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-11-27T19:30:00-05:00\",\"home\":true,\"venue\":\"Chestnut Hill Developments Recreation Complex\",\"away\":{\"id\":\"23\",\"name\":\"North York Rangers\",\"code\":\"NYR\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/23.jpg\"},\"homeTeam\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"}},\"nextHome\":null,\"design\":\"ea1e99b494ad1bf414dde96479c83512f771bf88\"}"
+}
