@@ -29,11 +29,10 @@
   .matchup { display:flex; align-items:center; gap:40px; margin:10px 0 6px; }
   .matchup > img { width:240px; height:240px; object-fit:contain; filter:drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
   .matchup .vs { font-weight:900; font-style:italic; font-size:96px; color:var(--silver); }
-  /* league logos come with or without a white box, so every opponent sits on the same white disc */
-  .badge { width:240px; height:240px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
-    box-shadow:0 10px 24px rgba(0,0,0,.5), inset 0 0 0 7px var(--navy); flex:none; overflow:hidden; }
-  .badge img { width:64%; height:64%; object-fit:contain; }
-  .badge.round img { width:90%; height:90%; }
+  /* opponent logo straight on the page (Clark, Nov 22: no white circle). next-game-logo.js cuts away any white box;
+     the thin white edge keeps dark logos (Markham, Collingwood, Toronto) visible on navy */
+  .badge { width:240px; height:240px; display:flex; align-items:center; justify-content:center; flex:none; }
+  .badge img { width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
   .teams { font-weight:700; font-size:48px; line-height:1.1; margin:0; color:var(--ink); }
   .teams b { color:#fff; }
   .when { font-weight:900; font-style:italic; font-size:140px; line-height:.88; text-transform:uppercase; margin:8px 0 0; text-shadow:0 8px 30px rgba(0,0,0,.45); }
@@ -47,7 +46,7 @@
     background:linear-gradient(90deg, rgba(122,37,64,.96), rgba(12,29,56,.94)); border-top:7px solid var(--gold); }
   .homestrip .lbl { font-weight:800; font-size:40px; letter-spacing:.2em; color:var(--gold); text-transform:uppercase; }
   .homestrip .row { display:flex; align-items:center; gap:30px; }
-  .homestrip .badge { width:130px; height:130px; box-shadow:inset 0 0 0 5px var(--navy); }
+  .homestrip .badge { width:130px; height:130px; }
   .homestrip .txt { font-weight:700; font-size:52px; line-height:1.05; }
   .homestrip .txt small { display:block; font-weight:600; font-size:34px; color:var(--ink); }
   /* home game: time and rink on their own lines, ticket prices in the bottom strip */
@@ -72,8 +71,7 @@
     const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(/\./g, '');
     const time = g => { if (g.timeTbd) return 'Time TBA'; let [h, m] = g.time.split(':').map(Number); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${String(m).padStart(2, '0')} ${ap}`; };
     // round logos (no corners to keep inside the disc) can fill the white disc; add team codes here as needed
-    const ROUND = ['TOW'];
-    const logo = t => t.id === '25' ? `<img src="${PIC_LOGO}" alt="">` : `<span class="badge${ROUND.includes(t.code) ? ' round' : ''}"><img src="${esc(t.logo)}" alt=""></span>`;
+    const logo = t => t.id === '25' ? `<img src="${PIC_LOGO}" alt="">` : `<span class="badge"><img class="opp" src="${esc(t.logo)}" alt=""></span>`;
     const g = D.next, inner = document.getElementById('inner'), card = document.getElementById('card');
     const opp = g.home ? g.away : g.homeTeam, [wd, md] = dayParts(g.date);
     inner.innerHTML = `
@@ -94,5 +92,6 @@
           <div class="row">${logo(h.away)}<div class="txt">${esc(day(h.date))} &middot; ${esc(time(h))} vs ${esc(h.away.name)}<small>${esc(h.venue)}</small></div></div></div>`);
     }
   </script>
+  <script src="next-game-logo.js"></script>
 </body>
 </html>

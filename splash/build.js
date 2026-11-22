@@ -8,7 +8,7 @@
 // The designs are copies of next-game-splash.html / next-game-ig.html from Clark's PA Lineup Desk folder
 // (tools/build-viewer.js copies them here each time it publishes).
 // Local test: CHROME="C:/Program Files/Google/Chrome/Application/chrome.exe" node splash/build.js [YYYY-MM-DD]
-const https = require('https'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process');
+const https = require('https'), fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const DIR = __dirname, SRC = path.join(DIR, 'src');
 const CHROME = process.env.CHROME || 'google-chrome';
 const base = 'https://lscluster.hockeytech.com/feed/index.php?key=77a0bd73d9d363d3&client_code=ojhl&lang=en&league_id=1&fmt=json&feed=modulekit';
@@ -40,7 +40,7 @@ const today = process.argv[2] || new Intl.DateTimeFormat('en-CA', { timeZone: 'A
   const nextHome = next.home ? null : card(upcoming.find(g => String(g.home_team) === PIC));
 
   // Anything that changes the pictures: the two games, and the design files.
-  const designs = ['next-game-splash.html', 'next-game-ig.html', 'website/current-header.png', 'graphics-archive/pickering-panthers-logo-3000.png', 'graphics-archive/ojhl-logo-white.png'];
+  const designs = ['next-game-splash.html', 'next-game-ig.html', 'next-game-logo.js', 'website/current-header.png', 'graphics-archive/pickering-panthers-logo-3000.png', 'graphics-archive/ojhl-logo-white.png'];
   const hash = crypto.createHash('sha1'); designs.forEach(f => hash.update(fs.readFileSync(path.join(SRC, f))));
   const key = JSON.stringify({ next, nextHome, design: hash.digest('hex') });
   const old = fs.existsSync(path.join(DIR, 'next.json')) ? JSON.parse(fs.readFileSync(path.join(DIR, 'next.json'), 'utf8')) : {};
@@ -50,7 +50,10 @@ const today = process.argv[2] || new Intl.DateTimeFormat('en-CA', { timeZone: 'A
   fs.writeFileSync(path.join(SRC, 'graphics-out/next-game-data.js'), 'window.NG_DATA = ' + JSON.stringify({ fetched: new Date().toISOString(), today, season: season.season_name, next, nextHome }) + ';\n');
   const shot = (page, w, h, out) => {
     const png = path.join(DIR, out + '.png');
+    // --disable-web-security (with its own profile folder) lets next-game-logo.js read the league logo's pixels to cut away its white box
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'splash-chrome-'));
     execFileSync(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+      '--disable-web-security', '--user-data-dir=' + profile,
       '--force-device-scale-factor=2', `--window-size=${w},${h}`, '--virtual-time-budget=10000', '--screenshot=' + png,
       'file://' + (process.platform === 'win32' ? '/' : '') + path.join(SRC, page).replace(/\\/g, '/')], { stdio: 'ignore' });
     if (!fs.existsSync(png)) throw new Error('Chrome made no picture for ' + page);
