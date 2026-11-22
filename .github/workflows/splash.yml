@@ -1,10 +1,13 @@
 # Keeps the club website's splash screen on the Panthers' next game.
-# Every 30 minutes: splash/build.js checks the league schedule and, only if the next game changed,
-# makes new pictures and saves them here. The website shows splash/splash.jpg from this site.
+# Every night at 11:59 p.m. Pickering time (Clark, Nov 22: games are over by then), splash/build.js checks
+# the league schedule and, only if the game on the splash is now final, makes the next game's pictures and
+# saves them here. On nights with no game it finds nothing new. The website shows splash/splash.jpg from this site.
 name: Update website splash
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    # GitHub's clock is UTC: 04:59 UTC = 11:59 p.m. Eastern Standard Time (Nov-Mar);
+    # 03:59 UTC = 11:59 p.m. Eastern Daylight Time (Sep-Oct, Mar-Apr). The other one is a harmless extra check an hour later or earlier.
+    - cron: '59 3,4 * * *'
   workflow_dispatch:
   push:
     branches: [main]

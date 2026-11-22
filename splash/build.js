@@ -1,4 +1,4 @@
-// Website splash that updates itself. Run by .github/workflows/splash.yml every 30 minutes.
+// Website splash that updates itself. Run by .github/workflows/splash.yml every night at 11:59 p.m.
 // Finds the Panthers' next game (the first one not marked final), and only when it has changed
 // (or the designs in src/ have changed) makes new pictures:
 //   splash/splash.jpg     1600x900, shown by the club website's splash screen
