@@ -1,21 +1,42 @@
 {
- "updated": "2026-11-28T12:43:52.486Z",
- "today": "2026-11-28",
- "showing": "vs Markham Royals, 2026-11-29 19:30",
- "click": "https://pickeringpanthers.ojhl.ca/buy-tickets",
+ "updated": "2026-11-30T13:47:28.995Z",
+ "today": "2026-11-30",
+ "showing": "at St. Michaels Buzzers, 2026-12-04 19:00 (next home: Wellington Dukes, 2026-12-20)",
+ "click": "https://flosports.link/ojhl",
  "next": {
-  "id": "16731",
-  "date": "2026-11-29",
+  "id": "17054",
+  "date": "2026-12-04",
+  "time": "19:00:00",
+  "timeTbd": false,
+  "iso": "2026-12-04T19:00:00-05:00",
+  "home": false,
+  "venue": "St. Michaels College Arena",
+  "away": {
+   "id": "25",
+   "name": "Pickering Panthers",
+   "code": "PIC",
+   "logo": "https://assets.leaguestat.com/ojhl/logos/25.png"
+  },
+  "homeTeam": {
+   "id": "26",
+   "name": "St. Michaels Buzzers",
+   "code": "STM",
+   "logo": "https://assets.leaguestat.com/ojhl/logos/26.png"
+  }
+ },
+ "nextHome": {
+  "id": "16807",
+  "date": "2026-12-20",
   "time": "19:30:00",
   "timeTbd": false,
-  "iso": "2026-11-29T19:30:00-05:00",
+  "iso": "2026-12-20T19:30:00-05:00",
   "home": true,
   "venue": "Chestnut Hill Developments Recreation Complex",
   "away": {
-   "id": "20",
-   "name": "Markham Royals",
-   "code": "MAR",
-   "logo": "https://assets.leaguestat.com/ojhl/logos/20.png"
+   "id": "31",
+   "name": "Wellington Dukes",
+   "code": "WEL",
+   "logo": "https://assets.leaguestat.com/ojhl/logos/31.jpg"
   },
   "homeTeam": {
    "id": "25",
@@ -24,6 +45,5 @@
    "logo": "https://assets.leaguestat.com/ojhl/logos/25.png"
   }
  },
- "nextHome": null,
- "key": "{\"next\":{\"id\":\"16731\",\"date\":\"2026-11-29\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-11-29T19:30:00-05:00\",\"home\":true,\"venue\":\"Chestnut Hill Developments Recreation Complex\",\"away\":{\"id\":\"20\",\"name\":\"Markham Royals\",\"code\":\"MAR\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/20.png\"},\"homeTeam\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"}},\"nextHome\":null,\"design\":\"ea1e99b494ad1bf414dde96479c83512f771bf88\"}"
+ "key": "{\"next\":{\"id\":\"17054\",\"date\":\"2026-12-04\",\"time\":\"19:00:00\",\"timeTbd\":false,\"iso\":\"2026-12-04T19:00:00-05:00\",\"home\":false,\"venue\":\"St. Michaels College Arena\",\"away\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"},\"homeTeam\":{\"id\":\"26\",\"name\":\"St. Michaels Buzzers\",\"code\":\"STM\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/26.png\"}},\"nextHome\":{\"id\":\"16807\",\"date\":\"2026-12-20\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-12-20T19:30:00-05:00\",\"home\":true,\"venue\":\"Chestnut Hill Developments Recreation Complex\",\"away\":{\"id\":\"31\",\"name\":\"Wellington Dukes\",\"code\":\"WEL\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/31.jpg\"},\"homeTeam\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"}},\"design\":\"ea1e99b494ad1bf414dde96479c83512f771bf88\"}"
 }
