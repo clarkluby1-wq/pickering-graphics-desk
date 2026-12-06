@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-05T12:57:26.647Z",
- "today": "2026-12-05",
- "showing": "at Aurora Tigers, 2026-12-06 18:00 (next home: Wellington Dukes, 2026-12-20)",
+ "updated": "2026-12-06T12:54:18.447Z",
+ "today": "2026-12-06",
+ "showing": "at Aurora Tigers, 2026-12-06 19:30 (next home: Wellington Dukes, 2026-12-20)",
  "click": "https://flosports.link/ojhl",
  "next": {
   "id": "16750",
   "date": "2026-12-06",
-  "time": "18:00:00",
+  "time": "19:30:00",
   "timeTbd": false,
-  "iso": "2026-12-06T18:00:00-05:00",
+  "iso": "2026-12-06T19:30:00-05:00",
   "home": false,
   "venue": "Aurora Community Centre",
   "away": {
@@ -45,5 +45,5 @@
    "logo": "https://assets.leaguestat.com/ojhl/logos/25.png"
   }
  },
- "key": "{\"next\":{\"id\":\"16750\",\"date\":\"2026-12-06\",\"time\":\"18:00:00\",\"timeTbd\":false,\"iso\":\"2026-12-06T18:00:00-05:00\",\"home\":false,\"venue\":\"Aurora Community Centre\",\"away\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"},\"homeTeam\":{\"id\":\"10\",\"name\":\"Aurora Tigers\",\"code\":\"AUR\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/10.png\"}},\"nextHome\":{\"id\":\"16807\",\"date\":\"2026-12-20\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-12-20T19:30:00-05:00\",\"home\":true,\"venue\":\"Chestnut Hill Developments Recreation Complex\",\"away\":{\"id\":\"31\",\"name\":\"Wellington Dukes\",\"code\":\"WEL\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/31.jpg\"},\"homeTeam\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"}},\"design\":\"ea1e99b494ad1bf414dde96479c83512f771bf88\"}"
+ "key": "{\"next\":{\"id\":\"16750\",\"date\":\"2026-12-06\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-12-06T19:30:00-05:00\",\"home\":false,\"venue\":\"Aurora Community Centre\",\"away\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"},\"homeTeam\":{\"id\":\"10\",\"name\":\"Aurora Tigers\",\"code\":\"AUR\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/10.png\"}},\"nextHome\":{\"id\":\"16807\",\"date\":\"2026-12-20\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-12-20T19:30:00-05:00\",\"home\":true,\"venue\":\"Chestnut Hill Developments Recreation Complex\",\"away\":{\"id\":\"31\",\"name\":\"Wellington Dukes\",\"code\":\"WEL\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/31.jpg\"},\"homeTeam\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"}},\"design\":\"ea1e99b494ad1bf414dde96479c83512f771bf88\"}"
 }
