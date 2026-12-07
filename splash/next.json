@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:43:11.746Z",
+ "updated": "2026-12-07T15:05:53.707Z",
  "today": "2026-12-07",
  "showing": "at Oakville Blades, 2026-12-10 19:00 (next home: Wellington Dukes, 2026-12-20)",
  "click": "https://flosports.link/ojhl",
@@ -10,7 +10,7 @@
   "timeTbd": false,
   "iso": "2026-12-10T19:00:00-05:00",
   "home": false,
-  "venue": "Sixteen Mile",
+  "venue": "Sixteen Mile Sports Complex",
   "away": {
    "id": "25",
    "name": "Pickering Panthers",
@@ -45,5 +45,5 @@
    "logo": "https://assets.leaguestat.com/ojhl/logos/25.png"
   }
  },
- "key": "{\"next\":{\"id\":\"16762\",\"date\":\"2026-12-10\",\"time\":\"19:00:00\",\"timeTbd\":false,\"iso\":\"2026-12-10T19:00:00-05:00\",\"home\":false,\"venue\":\"Sixteen Mile\",\"away\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"},\"homeTeam\":{\"id\":\"24\",\"name\":\"Oakville Blades\",\"code\":\"OAK\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/24.jpg\"}},\"nextHome\":{\"id\":\"16807\",\"date\":\"2026-12-20\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-12-20T19:30:00-05:00\",\"home\":true,\"venue\":\"Chestnut Hill Developments Recreation Complex\",\"away\":{\"id\":\"31\",\"name\":\"Wellington Dukes\",\"code\":\"WEL\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/31.jpg\"},\"homeTeam\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"}},\"design\":\"ea1e99b494ad1bf414dde96479c83512f771bf88\"}"
+ "key": "{\"next\":{\"id\":\"16762\",\"date\":\"2026-12-10\",\"time\":\"19:00:00\",\"timeTbd\":false,\"iso\":\"2026-12-10T19:00:00-05:00\",\"home\":false,\"venue\":\"Sixteen Mile Sports Complex\",\"away\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"},\"homeTeam\":{\"id\":\"24\",\"name\":\"Oakville Blades\",\"code\":\"OAK\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/24.jpg\"}},\"nextHome\":{\"id\":\"16807\",\"date\":\"2026-12-20\",\"time\":\"19:30:00\",\"timeTbd\":false,\"iso\":\"2026-12-20T19:30:00-05:00\",\"home\":true,\"venue\":\"Chestnut Hill Developments Recreation Complex\",\"away\":{\"id\":\"31\",\"name\":\"Wellington Dukes\",\"code\":\"WEL\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/31.jpg\"},\"homeTeam\":{\"id\":\"25\",\"name\":\"Pickering Panthers\",\"code\":\"PIC\",\"logo\":\"https://assets.leaguestat.com/ojhl/logos/25.png\"}},\"design\":\"ea1e99b494ad1bf414dde96479c83512f771bf88\"}"
 }
