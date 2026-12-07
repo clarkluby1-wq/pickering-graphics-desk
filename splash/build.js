@@ -14,6 +14,8 @@ const CHROME = process.env.CHROME || 'google-chrome';
 const base = 'https://lscluster.hockeytech.com/feed/index.php?key=77a0bd73d9d363d3&client_code=ojhl&lang=en&league_id=1&fmt=json&feed=modulekit';
 const SITE = 'https://pickeringpanthers.ojhl.ca';
 const PIC = '25';
+// The league's schedule has some rinks under short names; write them out in full (add more as they come up).
+const VENUES = { 'Sixteen Mile': 'Sixteen Mile Sports Complex' };
 const get = u => new Promise((r, j) => https.get(u, res => { let b = ''; res.setEncoding('utf8'); res.on('data', d => b += d); res.on('end', () => { try { let t = b.trim(); if (t[0] === '(') t = t.slice(1, -1); r(JSON.parse(t)); } catch (e) { j(e); } }); }).on('error', j));
 // "today" in Pickering, not in the cloud computer's time zone
 const today = process.argv[2] || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
@@ -32,7 +34,7 @@ const today = process.argv[2] || new Intl.DateTimeFormat('en-CA', { timeZone: 'A
     .sort((a, b) => (a.date_played + a.schedule_time).localeCompare(b.date_played + b.schedule_time));
   const card = g => g && {
     id: g.game_id, date: g.date_played, time: g.schedule_time, timeTbd: g.time_tbd === '1', iso: g.GameDateISO8601,
-    home: String(g.home_team) === PIC, venue: g.venue_name || '',
+    home: String(g.home_team) === PIC, venue: VENUES[g.venue_name] || g.venue_name || '',
     away: team(g.visiting_team), homeTeam: team(g.home_team),
   };
   const next = card(upcoming[0]);
